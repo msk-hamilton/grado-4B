@@ -237,6 +237,7 @@
     .match{gap:3vw}
     .controls{position:sticky; bottom:0; background:var(--bg)}
   }
+  .vimg{height:1.7em; width:auto; max-width:3.4em; object-fit:contain; vertical-align:middle; border-radius:.15em}
 </style>
 </head>
 <body>
@@ -293,6 +294,7 @@ function picHTML(id, small){
 }
 
 /* ---------- topics (from the 4B Quarter 2 lesson plan + textbook) ---------- */
+const pic = (name, emoji) => `<img class="vimg" src="images/${name}.png" alt="" data-alt="${emoji}" onerror="this.outerHTML=this.dataset.alt">`;
 const TOPICS = [
 {
   title:"Uno o más de uno", en:"One or More", date:"Nov 10", ico:"🌸", color:"#e4572e",
@@ -364,13 +366,13 @@ const TOPICS = [
 {
   title:"Pregunto para saber", en:"Asking Questions", date:"Dec 8", ico:"❓", color:"#d63384",
   goal:"I can ask what something is, how many, where, and who.",
-  words:[["🏐","¿Qué es?","What is it?"],["🔢","¿Cuántos hay?","How many?"],["📍","¿Dónde está?","Where is it?"],["👧","¿Quién es?","Who is it?"]],
+  words:[[pic("que","🏐"),"¿Qué es?","What is it?"],[pic("cuantos","🔢"),"¿Cuántos hay?","How many?"],[pic("donde","📍"),"¿Dónde está?","Where is it?"],[pic("quien","👧"),"¿Quién es?","Who is it?"]],
   sounds:[{title:"Juntamos c + l", syl:["cla","cle","cli","clo","clu"], words:[["clase","CLA-se"],["clavo","CLA-vo"],["bicicleta","bi-ci-CLE-ta"]], tip:"Say cl together. Can you find cl inside bicicleta?", talk:[["¿Qué es?","What is it?"],["Es una pelota.","It is a ball."],["¿Cuántas pelotas hay?","How many balls are there?"],["Hay tres.","There are three."]]}],
   turns:[
-    {dir:"Answer the question.", vis:"🏐", q:"¿Qué es?", ans:"Es una pelota.", en:"It is a ball."},
-    {dir:"Count! Answer with <b>Hay…</b>", vis:rep("🏐",3), q:"¿Cuántas pelotas hay?", ans:"Hay tres.", en:"There are three."},
-    {dir:"Which question goes with this answer? A, B, or C?", vis:rep("🏐",3), q:"…? &nbsp;Hay tres.", choices:["¿Qué es?","¿Cuántos hay?","¿Quién es?"], c:1, ans:"¿Cuántos hay? Hay tres.", en:"How many are there? There are three."},
-    {dir:"Which question word asks <b>who</b>? A, B, or C?", vis:row(["👧","Luna"]), q:'¿<span class="blank"></span> es? Es Luna.', choices:["Qué","Quién","Dónde"], c:1, ans:"¿Quién es? Es Luna.", en:"Who is it? It is Luna."},
+    {dir:"Answer the question.", vis:pic("que","🏐"), q:"¿Qué es?", ans:"Es una pelota.", en:"It is a ball."},
+    {dir:"Count! Answer with <b>Hay…</b>", vis:pic("cuantos","🏐🏐🏐"), q:"¿Cuántas pelotas hay?", ans:"Hay tres.", en:"There are three."},
+    {dir:"Which question goes with this answer? A, B, or C?", vis:pic("cuantos","🏐🏐🏐"), q:"…? &nbsp;Hay tres.", choices:["¿Qué es?","¿Cuántos hay?","¿Quién es?"], c:1, ans:"¿Cuántos hay? Hay tres.", en:"How many are there? There are three."},
+    {dir:"Which question word asks <b>who</b>? A, B, or C?", vis:row([pic("quien","👧"),"Luna"]), q:'¿<span class="blank"></span> es? Es Luna.', choices:["Qué","Quién","Dónde"], c:1, ans:"¿Quién es? Es Luna.", en:"Who is it? It is Luna."},
     {tell:true, pic:"caja", title:"La caja misteriosa", lines:["Luna abre una caja.","Hay tres pelotas.","Leo pregunta: «¿Cuántas pelotas hay?»","Luna dice: «Hay tres.»"]},
     {pic:"caja", dir:"Answer about the story.", q:"¿Quién abre la caja?", ans:"Luna.", en:"Luna opens the box."},
     {pic:"caja", dir:"One more question about the story!", q:"¿Qué hay en la caja?", ans:"Hay tres pelotas.", en:"There are three balls."}
